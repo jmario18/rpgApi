@@ -12,6 +12,7 @@ class Item(models.Model):
     ]
 
     dono = models.ForeignKey(User, on_delete=models.CASCADE, related_name='itens', blank=True)
+    public = models.BooleanField(default=False)
     nome = models.CharField(max_length=100)
     tipo = models.CharField(max_length=20, choices=TIPO_ITEM)
     sintonizacao = models.BooleanField(default=False)
