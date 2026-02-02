@@ -1,7 +1,8 @@
 from rest_framework import serializers
-from .models import Personagem, PersonagemArma, PersonagemArmadura
+from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem
 from armas.serializers import SerializerArma
 from armaduras.serializers import SerializerArmadura
+from itens.serializers import SerializerItem
 
 class SerializerPersonagemArma(serializers.ModelSerializer):
     arma = SerializerArma(read_only=True)
@@ -26,6 +27,18 @@ class SerializerPersonagemArmadura(serializers.ModelSerializer):
             'equipado'
         ]
 
+class SerializerPersonagemItem(serializers.ModelSerializer):
+    item = SerializerItem(read_only=True)
+
+    class Meta:
+        model = PersonagemItem
+        fields = [
+            'id',
+            'item',
+            'equipado',
+            'sintonizado'
+        ]
+
 class SerializerPersonagem(serializers.ModelSerializer):
     armas = SerializerPersonagemArma(many = True, read_only= True)
     armaduras = SerializerPersonagemArmadura(many = True, read_only= True)
@@ -36,7 +49,14 @@ class SerializerPersonagem(serializers.ModelSerializer):
             'id',
             'nome',
             'level',
+            'forca',
+            'destreza',
+            'constituicao',
+            'inteligencia',
+            'sabedoria',
+            'carisma',
             'armas',
-            'armaduras'
+            'armaduras',
+            'itens'
             ]
 

@@ -18,6 +18,10 @@ class Item(models.Model):
     sintonizacao = models.BooleanField(default=False)
     #class = models.ForeignKey
     descricao = models.CharField(max_length=10000)
+    consumivel = models.BooleanField(default=False)
+    # cura blank
+    # CA blank
+    # modificador blank
 
     def __str__(self):
         return self.nome

@@ -3,14 +3,22 @@ from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from armas.models import Arma
 from armaduras.models import Armadura
+from itens.models import Item
 
 # Create your models here.
 
 class Personagem(models.Model):
     dono = models.ForeignKey(User, on_delete=models.CASCADE)
     nome = models.CharField(max_length=100)
-    level = models.IntegerField()
-    xp = models.IntegerField(default=0)
+    level = models.PositiveIntegerField(default=1)
+    xp = models.PositiveIntegerField(default=0)
+    forca =  models.PositiveIntegerField(default=10, blank=True)
+    destreza =  models.PositiveIntegerField(default=10, blank=True)
+    constituicao =  models.PositiveIntegerField(default=10, blank=True)
+    inteligencia =  models.PositiveIntegerField(default=10, blank=True)
+    sabedoria =  models.PositiveIntegerField(default=10, blank=True)
+    carisma =  models.PositiveIntegerField(default=10, blank=True)
+    classe_de_armadura =  models.PositiveIntegerField(default=10, blank=True)
     # Classes app needed
     #class1 = models.ForeignKey()
     #class2 = models.ForeignKey()
@@ -39,3 +47,14 @@ class PersonagemArmadura(models.Model):
 
     def __str__(self):
         return f"{self.personagem} - {self.armadura}"
+    
+class PersonagemItem(models.Model):
+    personagem = models.ForeignKey(Personagem, on_delete=models.CASCADE, related_name="itens")
+    item = models.ForeignKey(Item, on_delete=models.CASCADE, related_name="donos")
+
+    sintonizado = models.BooleanField(default=False)
+    equipado = models.BooleanField(default=False)
+    quantidade = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return f"{self.personagem} - {self.item}"

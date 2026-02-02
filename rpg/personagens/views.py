@@ -3,14 +3,14 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
-from .models import Personagem, PersonagemArma, PersonagemArmadura
+from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem
 from .serializers import SerializerPersonagem, SerializerArma
 from .permissions import EhDonoOuAdmin
 
 
 # Create your views here.
 
-class ViewSetPersonagem(viewsets.ReadOnlyModelViewSet):
+class ViewSetPersonagem(viewsets.ModelViewSet):
     queryset = Personagem.objects.all()
     serializer_class = SerializerPersonagem
     #permission_classes = [permissions.IsAuthenticated]
@@ -123,3 +123,31 @@ class ViewSetPersonagemArmadura(viewsets.ModelViewSet):
             {"message":"Armadura desequipada com sucesso!"}
         )
 
+class ViewSetPersonagemItem(viewsets.ModelViewSet):
+    queryset = PersonagemItem.objects.all()
+    permission_classes = [IsAuthenticated, EhDonoOuAdmin]
+
+    @action(detail=True, methods=['post'])
+    def equipar(self, request, pk=None):
+        personagem_item = self.get_object()
+        
+        for item in personagem_item.personagem.itens.all():
+
+            pass
+
+        if personagem_item.equipado:
+            return Response(
+                {'error':'esse item ja está equipado'}
+            )
+        if personagem_item.item.consumivel:
+            return Response(
+                {'error':'Esse item é um consumivel'}
+            )
+        personagem_item.equipado = True
+    pass
+
+    @action(detail=True, methods=['posts'])
+    def usar(self, request, pk=None):
+        personagem_item = self.get_object()
+        
+        personagem_item.quantidade-=1
