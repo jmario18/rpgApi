@@ -36,13 +36,14 @@ class SerializerPersonagemItem(serializers.ModelSerializer):
             'id',
             'item',
             'equipado',
+            'quantidade',
             'sintonizado'
         ]
 
 class SerializerPersonagem(serializers.ModelSerializer):
     armas = SerializerPersonagemArma(many = True, read_only= True)
     armaduras = SerializerPersonagemArmadura(many = True, read_only= True)
-
+    itens = SerializerPersonagemItem(many = True, read_only= True)
     class Meta:
         model = Personagem
         fields = [

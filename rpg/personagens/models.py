@@ -20,8 +20,8 @@ class Personagem(models.Model):
     carisma =  models.PositiveIntegerField(default=10, blank=True)
     classe_de_armadura =  models.PositiveIntegerField(default=10, blank=True)
     # Classes app needed
-    #class1 = models.ForeignKey()
-    #class2 = models.ForeignKey()
+    # class1 = models.ForeignKey()
+    # class2 = models.ForeignKey()
     backstory = models.CharField(max_length=10000, blank=True)
 
     def __str__(self):

@@ -13,7 +13,7 @@ class Armadura(models.Model):
     public = models.BooleanField(default=False)
     nome = models.CharField(max_length=100)
     tipo = models.CharField(max_length=10, choices=TIPOS_ARMADURA)
-    classeDeArmadura = models.PositiveIntegerField()
+    classe_de_armadura = models.PositiveIntegerField()
     peso = models.FloatField(null=True, blank=True)
     extra = models.CharField(blank=True, max_length=5000)
 

@@ -144,10 +144,39 @@ class ViewSetPersonagemItem(viewsets.ModelViewSet):
                 {'error':'Esse item é um consumivel'}
             )
         personagem_item.equipado = True
+        return Response(
+            {'message','Item equipado com sucesso'}
+        )
     pass
 
-    @action(detail=True, methods=['posts'])
+    @action(detail=True, methods=['post'])
     def usar(self, request, pk=None):
         personagem_item = self.get_object()
-        
-        personagem_item.quantidade-=1
+        if personagem_item.quantidade == 0:
+            return Response(
+                {'error':'Não há item para utilizar'}
+            )
+        if personagem_item.item.consumivel == True:
+            pass
+        personagem_item.quantidade -= 1
+        personagem_item.save()
+        return Response(
+            {'message':'Item utilizado com sucesso'}
+        )
+
+    @action(detail=True, methods='post')
+    def ver(self, request, pk=None):
+        personagem_item = self. get_object()
+
+
+        return Response(
+            {"message":"Item massa"}
+        )
+    
+    @action(detail=True, methods=['post'])
+    def sintonizar(self, request, pk=None):
+
+
+        return Response(
+            {'message':'Sintonização concluída'}
+        )

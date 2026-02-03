@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Personagem, PersonagemArma, PersonagemArmadura
+from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem
 
 # Register your models here.
 
@@ -10,8 +10,11 @@ class PersonagemArmaInline(admin.TabularInline):
 class PersonagemArmaduraInline(admin.TabularInline):
     model = PersonagemArmadura
 
-# fazer isso faz com que PersonagemArma e PersonagemArmadura seja modificado diretamentedo personagem
+class PersonagemItemInline(admin.TabularInline):
+    model = PersonagemItem
+
+# fazer isso faz com que PersonagemArma, PersonagemItem e PersonagemArmadura seja modificado diretamentedo personagem
 @admin.register(Personagem)
 class PersonagemAdmin(admin.ModelAdmin):
-    inlines = [PersonagemArmaInline, PersonagemArmaduraInline]
+    inlines = [PersonagemArmaInline, PersonagemArmaduraInline, PersonagemItemInline]
 
