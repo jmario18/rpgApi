@@ -68,7 +68,8 @@ class ViewSetPersonagemArma(viewsets.ModelViewSet):
 
         if personagem_arma.equipado == 0:
             return Response(
-                {"error":"Não é possivel desequipar uma arma que não está equipada"}
+                {"error":"Não é possivel desequipar uma arma que não está equipada"},
+                status=status.HTTP_400_BAD_REQUEST
             )
 
         personagem_arma.equipado -= 1
@@ -93,19 +94,22 @@ class ViewSetPersonagemArmadura(viewsets.ModelViewSet):
 
         if eq:
             return Response(
-                {"error":"Não é possivel equipar outra armadura"}
+                {"error":"Não é possivel equipar outra armadura"},
+                status=status.HTTP_400_BAD_REQUEST
             )
         
         if personagem_armadura.equipado >=1:
             return Response(
-                {"error":"Não é possivel equipar essa armadura mais de uma vez."}
+                {"error":"Não é possivel equipar essa armadura mais de uma vez."},
+                status=status.HTTP_400_BAD_REQUEST
             )
         
         personagem_armadura.equipado = True
         personagem_armadura.save()
 
         return Response(
-            {"message":"Armadura equipada com sucesso!"}
+            {"message":"Armadura equipada com sucesso!"},
+            status=status.HTTP_200_OK
         )
     
     @action(detail=True, methods=['post'])
@@ -113,14 +117,16 @@ class ViewSetPersonagemArmadura(viewsets.ModelViewSet):
         personagem_armadura = self.get_object()
         if not personagem_armadura.equipado:
             return Response(
-                {"error":"Você não está com essa armadura equipada!"}
+                {"error":"Você não está com essa armadura equipada!"},
+                status=status.HTTP_400_BAD_REQUEST
             )
 
         personagem_armadura.equipado = False
         personagem_armadura.save()
         
         return Response(
-            {"message":"Armadura desequipada com sucesso!"}
+            {"message":"Armadura desequipada com sucesso!"},
+            status=status.HTTP_200_OK
         )
 
 class ViewSetPersonagemItem(viewsets.ModelViewSet):
@@ -130,40 +136,87 @@ class ViewSetPersonagemItem(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'])
     def equipar(self, request, pk=None):
         personagem_item = self.get_object()
-        
-        for item in personagem_item.personagem.itens.all():
-
-            pass
+        sintonizados = 0
+        if personagem_item.item.sintonizacao:
+            for c in personagem_item.personagem.itens.all():
+                if c.sintonizado:
+                    sintonizados +=1
+            if sintonizados == 3:
+                return Response(
+                    {'error':'Você não pode sintonizar mais itens'},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
 
         if personagem_item.equipado:
             return Response(
-                {'error':'esse item ja está equipado'}
+                {'error':'Esse item ja está equipado'},
+                status=status.HTTP_400_BAD_REQUEST
             )
+        
         if personagem_item.item.consumivel:
             return Response(
-                {'error':'Esse item é um consumivel'}
+                {'error':'Esse item é um consumivel'},
+                status=status.HTTP_400_BAD_REQUEST
             )
+        if personagem_item.item.sintonizacao:
+            personagem_item.sintonizado = True
         personagem_item.equipado = True
+        personagem_item.save()
         return Response(
-            {'message','Item equipado com sucesso'}
+            {'message':'Item equipado com sucesso'},
+            status=status.HTTP_200_OK
         )
-    pass
+
+    @action(detail=True, methods=['post'])
+    def sintonizar(self, request, pk=None):
+        personagem_item = self.get_object()
+        sintonizados = 0
+        if personagem_item.item.sintonizacao:
+            for c in personagem_item.personagem.itens.all():
+                if c.sintonizado:
+                    sintonizados +=1
+            if sintonizados == 3:
+                return Response(
+                    {'error':'Você não pode sintonizar mais itens'},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+            if personagem_item.sintonizado:
+                return Response(
+                    {'error':'Não é possivel sintonizar esse item novamente'}
+                )
+            personagem_item.sintonizado = True
+            personagem_item.save()
+            return Response(
+                {'message':'Item sintonizado com sucesso'},
+                status=status.HTTP_200_OK
+            )
+        else:
+            return Response(
+                {'error':'Esse item não pode ser sintonizado'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
     @action(detail=True, methods=['post'])
     def usar(self, request, pk=None):
         personagem_item = self.get_object()
         if personagem_item.quantidade == 0:
             return Response(
-                {'error':'Não há item para utilizar'}
+                {'error':'Não há item para utilizar'},
+                status=status.HTTP_400_BAD_REQUEST
             )
-        if personagem_item.item.consumivel == True:
-            pass
+        if personagem_item.item.consumivel == False:
+            return Response(
+                {'error':'O item não é consumível'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
         personagem_item.quantidade -= 1
         personagem_item.save()
         return Response(
-            {'message':'Item utilizado com sucesso'}
+            {'message':'Item utilizado com sucesso'},
+            status=status.HTTP_200_OK
         )
-
+    
+# --- Inspecionar item (WIP)
     @action(detail=True, methods='post')
     def ver(self, request, pk=None):
         personagem_item = self. get_object()
@@ -171,12 +224,4 @@ class ViewSetPersonagemItem(viewsets.ModelViewSet):
 
         return Response(
             {"message":"Item massa"}
-        )
-    
-    @action(detail=True, methods=['post'])
-    def sintonizar(self, request, pk=None):
-
-
-        return Response(
-            {'message':'Sintonização concluída'}
         )
