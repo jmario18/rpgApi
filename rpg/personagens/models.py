@@ -20,10 +20,16 @@ class Personagem(models.Model):
     sabedoria =  models.PositiveIntegerField(default=10, blank=True)
     carisma =  models.PositiveIntegerField(default=10, blank=True)
     classe_de_armadura =  models.PositiveIntegerField(default=10, blank=True)
+    cobre = models.PositiveBigIntegerField(default=0)
+    prata = models.PositiveBigIntegerField(default=0)
+    electrum = models.PositiveBigIntegerField(default=0)
+    ouro = models.PositiveBigIntegerField(default=0)
+    platina = models.PositiveBigIntegerField(default=0)
     # Classes app needed
     # class1 = models.ForeignKey()
     # class2 = models.ForeignKey()
     backstory = models.CharField(max_length=10000, blank=True)
+    anotacoes = models.CharField(max_length=20000, blank=True)
 
     def __str__(self):
         return self.nome

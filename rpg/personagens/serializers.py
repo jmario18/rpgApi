@@ -1,8 +1,9 @@
 from rest_framework import serializers
-from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem
+from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem, PersonagemTalento
 from armas.serializers import SerializerArma
 from armaduras.serializers import SerializerArmadura
 from itens.serializers import SerializerItem
+from talentos.serializers import SerializerTalento
 
 class SerializerPersonagemArma(serializers.ModelSerializer):
     arma = SerializerArma(read_only=True)
@@ -40,10 +41,22 @@ class SerializerPersonagemItem(serializers.ModelSerializer):
             'sintonizado'
         ]
 
+class SerializerPersonagemTalento(serializers.ModelSerializer):
+    talento = SerializerTalento(read_only=True)
+
+    class Meta:
+        model = PersonagemTalento
+        fields = [
+            'id',
+            'talento',
+        ]
+
 class SerializerPersonagem(serializers.ModelSerializer):
     armas = SerializerPersonagemArma(many = True, read_only= True)
     armaduras = SerializerPersonagemArmadura(many = True, read_only= True)
     itens = SerializerPersonagemItem(many = True, read_only= True)
+    talentos = SerializerPersonagemTalento(many = True, read_only=True)
+
     class Meta:
         model = Personagem
         fields = [
@@ -58,6 +71,8 @@ class SerializerPersonagem(serializers.ModelSerializer):
             'carisma',
             'armas',
             'armaduras',
-            'itens'
+            'itens',
+            'talentos',
+            'anotacoes',
             ]
 
