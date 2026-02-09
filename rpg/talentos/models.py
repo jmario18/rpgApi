@@ -10,6 +10,7 @@ class Talento(models.Model):
     ]
 
     dono = models.ForeignKey(User, on_delete=models.CASCADE, related_name='talentos', blank=True)
+    public = models.BooleanField(default=False)
     nome = models.CharField(max_length=35)
     tipo = models.CharField(max_length=10, choices=TIPOS_TALENTOS)
     pre_requisitos = models.CharField(max_length=100, blank=True)
