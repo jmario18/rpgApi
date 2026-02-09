@@ -4,6 +4,7 @@ from django.core.exceptions import ValidationError
 from armas.models import Arma
 from armaduras.models import Armadura
 from itens.models import Item
+from talentos.models import Talento
 
 # Create your models here.
 
@@ -58,3 +59,11 @@ class PersonagemItem(models.Model):
 
     def __str__(self):
         return f"{self.personagem} - {self.item}"
+    
+class PersonagemTalento(models.Model):
+    personagem = models.ForeignKey(Personagem, on_delete=models.CASCADE, related_name="talentos")
+    talento = models.ForeignKey(Talento, on_delete=models.CASCADE, related_name="donos")
+
+
+    def __str__(self):
+        return f"{self.personagem} -> {self.talento}"
