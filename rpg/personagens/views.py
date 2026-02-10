@@ -98,7 +98,7 @@ class ViewSetPersonagemArmadura(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST
             )
         
-        if personagem_armadura.equipado >=1:
+        if personagem_armadura.equipado:
             return Response(
                 {"error":"Não é possivel equipar essa armadura mais de uma vez."},
                 status=status.HTTP_400_BAD_REQUEST
