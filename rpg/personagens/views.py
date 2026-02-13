@@ -2,6 +2,7 @@ from django.shortcuts import render
 from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from django.db.models import Q
 from rest_framework.permissions import IsAuthenticated
 from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem
 from .serializers import SerializerPersonagem, SerializerArma
@@ -17,7 +18,12 @@ class ViewSetPersonagem(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated, EhDonoOuAdmin]
 
     def get_queryset(self):
-        return Personagem.objects.filter(dono=self.request.user)
+        user = self.request.user
+
+        return Personagem.objects.filter(
+            Q(dono = user) |
+            Q(campanha__mestre = user)
+        ).distinct()
     
     def perform_create(self, serializer):
         serializer.save(dono=self.request.user)

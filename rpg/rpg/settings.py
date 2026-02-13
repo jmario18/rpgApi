@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'armas',
     'itens',
     'talentos',
+    'campanhas',
     'rest_framework',
 ]
 

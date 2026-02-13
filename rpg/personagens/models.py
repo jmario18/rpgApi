@@ -5,11 +5,13 @@ from armas.models import Arma
 from armaduras.models import Armadura
 from itens.models import Item
 from talentos.models import Talento
+from campanhas.models import Campanha
 
 # Create your models here.
 
 class Personagem(models.Model):
     dono = models.ForeignKey(User, on_delete=models.CASCADE)
+    campanha = models.ForeignKey(Campanha, on_delete=models.CASCADE, related_name='personagens')
     nome = models.CharField(max_length=100)
     level = models.PositiveIntegerField(default=1)
     xp = models.PositiveIntegerField(default=0)
