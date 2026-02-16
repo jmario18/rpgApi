@@ -11,7 +11,7 @@ from campanhas.models import Campanha
 
 class Personagem(models.Model):
     dono = models.ForeignKey(User, on_delete=models.CASCADE)
-    campanha = models.ForeignKey(Campanha, on_delete=models.CASCADE, related_name='personagens')
+    campanha = models.ForeignKey(Campanha, on_delete=models.CASCADE, related_name='personagens', null=True, blank=True)
     nome = models.CharField(max_length=100)
     level = models.PositiveIntegerField(default=1)
     xp = models.PositiveIntegerField(default=0)
