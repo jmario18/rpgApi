@@ -3,10 +3,11 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.db.models import Q
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem
 from .serializers import SerializerPersonagem, SerializerArma
-from .permissions import EhDonoOuAdmin
+from .permissions import EhDonoOuAdmin, EhDonoOuMestre, EhDonoOuMestreInventario
 
 
 # Create your views here.
@@ -15,7 +16,7 @@ class ViewSetPersonagem(viewsets.ModelViewSet):
     queryset = Personagem.objects.all()
     serializer_class = SerializerPersonagem
     #permission_classes = [permissions.IsAuthenticated]
-    permission_classes = [permissions.IsAuthenticated, EhDonoOuAdmin]
+    permission_classes = [permissions.IsAuthenticated, EhDonoOuMestre]
 
     def get_queryset(self):
         user = self.request.user
@@ -31,7 +32,7 @@ class ViewSetPersonagem(viewsets.ModelViewSet):
 class ViewSetPersonagemArma(viewsets.ModelViewSet):
     queryset = PersonagemArma.objects.all()
     #verificar as permissões
-    permission_classes = [IsAuthenticated, EhDonoOuAdmin]
+    permission_classes = [IsAuthenticated, EhDonoOuMestreInventario]
 
     @action(detail=True, methods=['post'])
     def equipar(self, request, pk=None):
@@ -86,9 +87,23 @@ class ViewSetPersonagemArma(viewsets.ModelViewSet):
             status=status.HTTP_200_OK
         )
     
+    def perform_create(self, serializer):
+        personagem = serializer.validated_data['personagem']
+        user = self.request.user
+
+        if personagem.dono == user:
+            serializer.save()
+            return
+        
+        if personagem.campanha and personagem.campanha.mestre == user:
+            serializer.save()
+            return
+        
+        raise PermissionDenied('Sem permissão')
+    
 class ViewSetPersonagemArmadura(viewsets.ModelViewSet):
     queryset = PersonagemArmadura.objects.all()
-    permission_classes = [IsAuthenticated, EhDonoOuAdmin]
+    permission_classes = [IsAuthenticated, EhDonoOuMestreInventario]
 
     @action(detail=True, methods=['post'])
     def equipar(self, request, pk=None):
@@ -134,6 +149,20 @@ class ViewSetPersonagemArmadura(viewsets.ModelViewSet):
             {"message":"Armadura desequipada com sucesso!"},
             status=status.HTTP_200_OK
         )
+    
+    def perform_create(self, serializer):
+        personagem = serializer.validated_data['personagem']
+        user = self.request.user
+
+        if personagem.dono == user:
+            serializer.save()
+            return
+        
+        if personagem.campanha and personagem.campanha.mestre == user:
+            serializer.save()
+            return
+        
+        raise PermissionDenied('Sem permissão')
 
 class ViewSetPersonagemItem(viewsets.ModelViewSet):
     queryset = PersonagemItem.objects.all()
@@ -221,7 +250,21 @@ class ViewSetPersonagemItem(viewsets.ModelViewSet):
             {'message':'Item utilizado com sucesso'},
             status=status.HTTP_200_OK
         )
-    
+
+    def perform_create(self, serializer):
+        personagem = serializer.validated_data['personagem']
+        user = self.request.user
+
+        if personagem.dono == user:
+            serializer.save()
+            return
+        
+        if personagem.campanha and personagem.campanha.mestre == user:
+            serializer.save()
+            return
+        
+        raise PermissionDenied('Sem permissão')
+
 # --- Inspecionar item (WIP)
     @action(detail=True, methods='post')
     def ver(self, request, pk=None):
