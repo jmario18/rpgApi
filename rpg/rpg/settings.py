@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'itens',
     'talentos',
     'campanhas',
+    'classes',
     'rest_framework',
 ]
 

@@ -1,3 +1,53 @@
 from django.db import models
-
+from django.contrib.auth.models import User
 # Create your models here.
+
+class Classe(models.Model):
+
+    dono = models.ForeignKey(User, on_delete=models.CASCADE, related_name='classes', blank=True)
+    nome = models.CharField(max_length=20)
+    atribMult = models.JSONField()
+    proficiencias = models.JSONField()
+    name_lv1 = models.CharField(max_length=20)
+    lv1 = models.JSONField()
+    name_lv2 = models.CharField(max_length=20)
+    lv2 = models.JSONField()
+    name_lv3 = models.CharField(max_length=20)
+    lv3 = models.JSONField()
+    name_lv4 = models.CharField(max_length=20)
+    lv4 = models.JSONField()
+    name_lv5 = models.CharField(max_length=20)
+    lv5 = models.JSONField()
+    name_lv6 = models.CharField(max_length=20)
+    lv6 = models.JSONField()
+    name_lv7 = models.CharField(max_length=20)
+    lv7 = models.JSONField()
+    name_lv8 = models.CharField(max_length=20)
+    lv8 = models.JSONField()
+    name_lv9 = models.CharField(max_length=20)
+    lv9 = models.JSONField()
+    name_lv10 = models.CharField(max_length=20)
+    lv10 = models.JSONField()
+    name_lv11 = models.CharField(max_length=20)
+    lv11 = models.JSONField()
+    name_lv12 = models.CharField(max_length=20)
+    lv12 = models.JSONField()
+    name_lv13 = models.CharField(max_length=20)
+    lv13 = models.JSONField()
+    name_lv14 = models.CharField(max_length=20)
+    lv14 = models.JSONField()
+    name_lv15 = models.CharField(max_length=20)
+    lv15 = models.JSONField()
+    name_lv16 = models.CharField(max_length=20)
+    lv16 = models.JSONField()
+    name_lv17 = models.CharField(max_length=20)
+    lv17 = models.JSONField()
+    name_lv18 = models.CharField(max_length=20)
+    lv18 = models.JSONField()
+    name_lv19 = models.CharField(max_length=20)
+    lv19 = models.JSONField()
+    name_lv20 = models.CharField(max_length=20)
+    lv20 = models.JSONField()
+
+    def __str__(self):
+        return self.nome

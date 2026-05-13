@@ -22,9 +22,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('personagens.urls')),
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
-    path('api/token/refresh', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/', include('armaduras.urls')),
     path('api/', include('itens.urls')),
     path('api/', include('armas.urls')),
     path('api/', include('talentos.urls')),
+    path('api/', include('classes.urls'))
 ]
