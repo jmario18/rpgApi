@@ -6,6 +6,7 @@ from armaduras.models import Armadura
 from itens.models import Item
 from talentos.models import Talento
 from campanhas.models import Campanha
+from classes.models import Classe
 
 # Create your models here.
 
@@ -46,8 +47,8 @@ class Personagem(models.Model):
     intimidacao = models.BooleanField(default=False)
     persuasao = models.BooleanField(default=False)
     # Classes app needed
-    # class1 = models.ForeignKey()
-    # class2 = models.ForeignKey()
+    class1 = models.ForeignKey(Classe, on_delete=models.CASCADE, related_name='personagens_prim', null=True, blank=True)
+    class2 = models.ForeignKey(Classe, on_delete=models.CASCADE, related_name='personagens_sec', null=True, blank=True)
     backstory = models.CharField(max_length=10000, blank=True)
     anotacoes = models.CharField(max_length=20000, blank=True)
 
