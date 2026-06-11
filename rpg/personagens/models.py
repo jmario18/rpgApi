@@ -49,6 +49,26 @@ class Personagem(models.Model):
     # Classes app needed
     class1 = models.ForeignKey(Classe, on_delete=models.CASCADE, related_name='personagens_prim', null=True, blank=True)
     class2 = models.ForeignKey(Classe, on_delete=models.CASCADE, related_name='personagens_sec', null=True, blank=True)
+
+    lv1 = models.PositiveIntegerField(default=0)
+    lv2 = models.PositiveIntegerField(default=0)
+    lv3 = models.PositiveIntegerField(default=0)
+    lv4 = models.PositiveIntegerField(default=0)
+    lv5 = models.PositiveIntegerField(default=0)
+    lv6 = models.PositiveIntegerField(default=0)
+    lv7 = models.PositiveIntegerField(default=0)
+    lv8 = models.PositiveIntegerField(default=0)
+    lv9 = models.PositiveIntegerField(default=0)
+    lv10 = models.PositiveIntegerField(default=0)
+    lv11 = models.PositiveIntegerField(default=0)
+    lv12 = models.PositiveIntegerField(default=0)
+    lv13 = models.PositiveIntegerField(default=0)
+    lv14 = models.PositiveIntegerField(default=0)
+    lv15 = models.PositiveIntegerField(default=0)
+    lv16 = models.PositiveIntegerField(default=0)
+    """
+    when showing classes information, counting how much of every class have, so it is calculated separately, and showed correctly like Bruxo 2, Guerreiro 3
+    """
     backstory = models.CharField(max_length=10000, blank=True)
     anotacoes = models.CharField(max_length=20000, blank=True)
 
