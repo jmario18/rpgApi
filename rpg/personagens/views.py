@@ -6,7 +6,7 @@ from django.db.models import Q
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem
-from .serializers import SerializerPersonagem, SerializerArma
+from .serializers import SerializerPersonagem, SerializerArma, SerializerPersonagemArma, SerializerPersonagemArmadura
 from .permissions import EhDonoOuAdmin, EhDonoOuMestre, EhDonoOuMestreInventario
 
 
@@ -31,6 +31,7 @@ class ViewSetPersonagem(viewsets.ModelViewSet):
 
 class ViewSetPersonagemArma(viewsets.ModelViewSet):
     queryset = PersonagemArma.objects.all()
+    serializer_class = SerializerPersonagemArma
     #verificar as permissões
     permission_classes = [IsAuthenticated, EhDonoOuMestreInventario]
 
@@ -103,6 +104,7 @@ class ViewSetPersonagemArma(viewsets.ModelViewSet):
     
 class ViewSetPersonagemArmadura(viewsets.ModelViewSet):
     queryset = PersonagemArmadura.objects.all()
+    serializer_class = SerializerPersonagemArmadura
     permission_classes = [IsAuthenticated, EhDonoOuMestreInventario]
 
     @action(detail=True, methods=['post'])

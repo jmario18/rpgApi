@@ -47,8 +47,8 @@ class Personagem(models.Model):
     intimidacao = models.BooleanField(default=False)
     persuasao = models.BooleanField(default=False)
     # Classes app needed
-    class1 = models.ForeignKey(Classe, on_delete=models.CASCADE, related_name='personagens_prim', null=True, blank=True)
-    class2 = models.ForeignKey(Classe, on_delete=models.CASCADE, related_name='personagens_sec', null=True, blank=True)
+    class1 = models.PositiveIntegerField(default=0)
+    class2 = models.PositiveIntegerField(default=0)
 
     lv1 = models.PositiveIntegerField(default=0)
     lv2 = models.PositiveIntegerField(default=0)

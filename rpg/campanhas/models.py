@@ -10,7 +10,7 @@ class Campanha(models.Model):
     def __str__(self):
         return self.nome
 
-class Membro_Campanha():
+class Membro_Campanha(models.Model):
     ROLE_CHOICES = (
         ('mestre', 'Mestre'),
         ('jogador', 'Jogador')

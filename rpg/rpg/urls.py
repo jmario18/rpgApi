@@ -27,5 +27,6 @@ urlpatterns = [
     path('api/', include('itens.urls')),
     path('api/', include('armas.urls')),
     path('api/', include('talentos.urls')),
-    path('api/', include('classes.urls'))
+    path('api/', include('classes.urls')),
+    path('api/', include('campanhas.urls'))
 ]

@@ -6,6 +6,7 @@ class Classe(models.Model):
 
     dono = models.ForeignKey(User, on_delete=models.CASCADE, related_name='classes', blank=True)
     nome = models.CharField(max_length=20)
+    public = models.BooleanField(default=True)
     atribMult = models.JSONField()
     proficiencias = models.JSONField()
     name_lv1 = models.CharField(max_length=20)

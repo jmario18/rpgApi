@@ -8,6 +8,7 @@ from .permissions import IsMestre
 # Create your views here.
 
 class ViewSetCampanha(ModelViewSet):
+    queryset = Campanha.objects.all()
     serializer_class = CampanhaSerializer
     permission_classes = [IsAuthenticated]
 

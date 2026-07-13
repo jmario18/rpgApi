@@ -2,6 +2,8 @@ from rest_framework import serializers
 from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem, PersonagemTalento
 from armas.serializers import SerializerArma
 from armaduras.serializers import SerializerArmadura
+from armas.models import Arma
+from armaduras.models import Armadura
 from itens.serializers import SerializerItem
 from talentos.serializers import SerializerTalento
 from classes.serializers import SerializerClasse
@@ -10,11 +12,19 @@ from classes.models import Classe
 class SerializerPersonagemArma(serializers.ModelSerializer):
     arma = SerializerArma(read_only=True)
 
+    arma_id = serializers.PrimaryKeyRelatedField(
+        queryset=Arma.objects.all(),
+        source="arma",
+        write_only=True
+    )
+
     class Meta:
         model = PersonagemArma
         fields = [
             'id',
+            'personagem',
             'arma',
+            'arma_id',
             'quantidade',
             'equipado'
         ]
@@ -22,11 +32,19 @@ class SerializerPersonagemArma(serializers.ModelSerializer):
 class SerializerPersonagemArmadura(serializers.ModelSerializer):
     armadura = SerializerArmadura(read_only=True)
 
+    armadura_id = serializers.PrimaryKeyRelatedField(
+        queryset=Armadura.objects.all(),
+        source="armadura",
+        write_only=True
+    )
+
     class Meta:
         model = PersonagemArmadura
         fields = [
             'id',
+            'personagem',
             'armadura',
+            'armadura_id',
             'equipado'
         ]
 
@@ -37,6 +55,7 @@ class SerializerPersonagemItem(serializers.ModelSerializer):
         model = PersonagemItem
         fields = [
             'id',
+            'personagem',
             'item',
             'equipado',
             'quantidade',
@@ -50,6 +69,7 @@ class SerializerPersonagemTalento(serializers.ModelSerializer):
         model = PersonagemTalento
         fields = [
             'id',
+            'personagem',
             'talento',
         ]
 
@@ -66,8 +86,6 @@ class SerializerPersonagem(serializers.ModelSerializer):
     armaduras = SerializerPersonagemArmadura(many = True, read_only= True)
     itens = SerializerPersonagemItem(many = True, read_only= True)
     talentos = SerializerPersonagemTalento(many = True, read_only=True)
-    class1 = SerializerPersonagemClasse(read_only=True)
-    class2 = SerializerPersonagemClasse(read_only=True)
 
     class Meta:
         model = Personagem
@@ -111,5 +129,22 @@ class SerializerPersonagem(serializers.ModelSerializer):
             'ouro',
             'platina',
             'anotacoes',
+            'xp',
+            'lv1',
+            'lv2',
+            'lv3',
+            'lv4',
+            'lv5',
+            'lv6',
+            'lv7',
+            'lv8',
+            'lv9',
+            'lv10',
+            'lv11',
+            'lv12',
+            'lv13',
+            'lv14',
+            'lv15',
+            'lv16'
             ]
 

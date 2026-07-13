@@ -2,5 +2,6 @@ from rest_framework import serializers
 from .models import Classe
 
 class SerializerClasse(serializers.ModelSerializer):
-    model = Classe
-    fields = ['id', 'nome', 'proficiencias', 'name_lvl1', 'lvl1', 'name_lvl2', 'lvl2', 'name_lvl3', 'lvl3', 'name_lvl4', 'lvl4', 'name_lvl5', 'lvl5', 'name_lvl6', 'lvl6', 'name_lvl7', 'lvl7', 'name_lvl8', 'lvl8', 'name_lvl9', 'lvl9', 'name_lvl10', 'lvl10', 'name_lvl11', 'lvl11', 'name_lvl12', 'lvl12', 'name_lvl13', 'lvl13', 'name_lvl14', 'lvl14', 'name_lvl15', 'lvl15', 'name_lvl16', 'lvl16', 'name_lvl17', 'lvl17', 'name_lvl18', 'lvl18', 'name_lvl19', 'lvl19', 'name_lvl20', 'lvl20',]
+    class Meta:
+        model = Classe
+        fields = ['id', 'nome', 'proficiencias', 'name_lv1', 'lv1', 'name_lv2', 'lv2', 'name_lv3', 'lv3', 'name_lv4', 'lv4', 'name_lv5', 'lv5', 'name_lv6', 'lv6', 'name_lv7', 'lv7', 'name_lv8', 'lv8', 'name_lv9', 'lv9', 'name_lv10', 'lv10', 'name_lv11', 'lv11', 'name_lv12', 'lv12', 'name_lv13', 'lv13', 'name_lv14', 'lv14', 'name_lv15', 'lv15', 'name_lv16', 'lv16', 'name_lv17', 'lv17', 'name_lv18', 'lv18', 'name_lv19', 'lv19', 'name_lv20', 'lv20',]
