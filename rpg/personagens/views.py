@@ -6,7 +6,7 @@ from django.db.models import Q
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from .models import Personagem, PersonagemArma, PersonagemArmadura, PersonagemItem
-from .serializers import SerializerPersonagem, SerializerArma, SerializerPersonagemArma, SerializerPersonagemArmadura
+from .serializers import SerializerPersonagem, SerializerArma, SerializerPersonagemArma, SerializerPersonagemArmadura, SerializerPersonagemItem
 from .permissions import EhDonoOuAdmin, EhDonoOuMestre, EhDonoOuMestreInventario
 
 
@@ -88,6 +88,25 @@ class ViewSetPersonagemArma(viewsets.ModelViewSet):
             status=status.HTTP_200_OK
         )
     
+    @action(detail=True, methods=['post'])
+    def remover(self, request, pk=None):
+
+
+        personagem_arma = self.get_object()
+
+        if personagem_arma.quantidade > 1:
+            personagem_arma.quantidade -= 1
+            personagem_arma.save()
+
+            return Response(
+                {"message":"Quantidade reduzida"},
+                status=status.HTTP_200_OK
+            )
+    
+        personagem_arma.delete()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
     def perform_create(self, serializer):
         personagem = serializer.validated_data['personagem']
         user = self.request.user
@@ -168,6 +187,7 @@ class ViewSetPersonagemArmadura(viewsets.ModelViewSet):
 
 class ViewSetPersonagemItem(viewsets.ModelViewSet):
     queryset = PersonagemItem.objects.all()
+    serializer_class = SerializerPersonagemItem
     permission_classes = [IsAuthenticated, EhDonoOuAdmin]
 
     @action(detail=True, methods=['post'])

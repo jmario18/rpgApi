@@ -4,6 +4,7 @@ from armas.serializers import SerializerArma
 from armaduras.serializers import SerializerArmadura
 from armas.models import Arma
 from armaduras.models import Armadura
+from itens.models import Item
 from itens.serializers import SerializerItem
 from talentos.serializers import SerializerTalento
 from classes.serializers import SerializerClasse
@@ -51,12 +52,19 @@ class SerializerPersonagemArmadura(serializers.ModelSerializer):
 class SerializerPersonagemItem(serializers.ModelSerializer):
     item = SerializerItem(read_only=True)
 
+    item_id = serializers.PrimaryKeyRelatedField(
+        queryset=Item.objects.all(),
+        source="item",
+        write_only=True
+    )
+
     class Meta:
         model = PersonagemItem
         fields = [
             'id',
             'personagem',
             'item',
+            'item_id',
             'equipado',
             'quantidade',
             'sintonizado'
